@@ -1,12 +1,21 @@
 # PRD: Multi-Platform Commerce System (全渠道商城系统)
 
+## Project Positioning
+
+B2C Mall System — serving C-end consumers with two customer types:
+
+- **Retail Consumers**: Individual users with standard shopping flow (Browse → Order → Pay → Receive)
+- **Wholesalers**: Enterprise/bulk buyers with exclusive wholesale pricing, tiered pricing, inquiry/quotation, and dedicated purchase channel
+
+> Core: The platform sells directly to consumers. Retail is simple shopping; wholesalers get specialized pricing and procurement tools. Inquiry/quotation features are wholesale-only.
+
 ## Problem Statement
 
-中小企业在开展电商业务时面临多端分散、零批混杂、管理低效的痛点。商家需要一套覆盖微信小程序、H5移动端、PC端的全渠道商城系统，同时支持零售与批发两种业务模式的隔离运营。现有方案中，零批混营导致价格混乱、客户体验差；商品上新品、改价依赖手工操作效率极低；批发客户的阶梯价、询报价流程缺乏系统化支撑；店铺运营、客户维护、营销活动、经营分析等环节各自为政，缺乏统一管理平台。
+开展电商业务时面临多端分散、零批混杂、管理低效的痛点。需要一套覆盖微信小程序、H5移动端、PC端的全渠道商城系统，同时支持零售与批发两种业务模式的隔离运营。零批混营导致价格混乱、消费者体验差；商品上新品、改价依赖手工操作效率极低；批发客户的阶梯价、询报价流程缺乏系统化支撑；店铺运营、客户维护、营销活动、经营分析等环节各自为政，缺乏统一管理平台。
 
 ## Solution
 
-构建一套全渠道B2B2C商城系统，涵盖消费者端（小程序/移动H5/PC）和商家管理后台。系统核心解决以下问题：
+构建一套全渠道 B2C 商城系统，涵盖消费者端（小程序/移动H5/PC）和管理后台。系统核心解决以下问题：
 
 1. **零批隔离架构**：零售与批发在商品展示、价格体系、购买流程上完全隔离，各自独立运营
 2. **高效商品管理**：支持Excel批量上品、批量改价，大幅降低运营人力成本
@@ -21,8 +30,8 @@
 
 ### 角色定义
 
-- **零售消费者 (Retail Customer)**：通过小程序/移动端/PC端购买商品的C端用户
-- **批发商 (Wholesaler)**：经过认证的B端采购客户
+- **零售消费者 (Retail Customer)**：个人用户，标准购物流程（浏览→下单→支付→收货）
+- **批发商 (Wholesaler)**：企业/批量采购客户，享有批发价、阶梯价、询报价等专属服务（需资质审核）
 - **店铺管理员 (Store Admin)**：管理单店铺的运营人员
 - **平台管理员 (Platform Admin)**：管理整个平台的高级运营人员
 
