@@ -5,7 +5,7 @@
 B2C Mall System — serving C-end consumers with two customer types:
 
 - **Retail Consumers**: Individual users with standard shopping flow (Browse → Order → Pay → Receive)
-- **Wholesalers**: Enterprise/bulk buyers with exclusive wholesale pricing, tiered pricing, inquiry/quotation, and dedicated purchase channel
+- **Wholesalers**: Enterprise/bulk buyers with exclusive wholesale pricing, tiered pricing, inquiry/quotation, and dedicated purchase channel, managing procurement through a self-service portal
 
 > Core: The platform sells directly to consumers. Retail is simple shopping; wholesalers get specialized pricing and procurement tools. Inquiry/quotation features are wholesale-only.
 
@@ -20,9 +20,10 @@ B2C Mall System — serving C-end consumers with two customer types:
 1. **零批隔离架构**：零售与批发在商品展示、价格体系、购买流程上完全隔离，各自独立运营
 2. **高效商品管理**：支持Excel批量上品、批量改价，大幅降低运营人力成本
 3. **完整批发体系**：批发商认证管理、阶梯定价、独立批发采购通道、表单询价/报价闭环
-4. **全链路运营管理**：从店铺、商品、订单、配送、客户到资产的全流程数字化管理
-5. **营销与增长引擎**：积分商城、营销活动工具、客群维护，驱动复购与拉新
-6. **数据驱动决策**：经营分析看板，为商家提供销售、客户、商品等多维洞察
+4. **批发商自助门户**：批发商专属管理页面（询价单、报价单、订单、账户），无需独立后台系统
+5. **全链路运营管理**：从店铺、商品、订单、配送、客户到资产的全流程数字化管理
+6. **营销与增长引擎**：积分商城、营销活动工具、客群维护，驱动复购与拉新
+7. **数据驱动决策**：经营分析看板，为商家提供销售、客户、商品等多维洞察
 
 ---
 
@@ -31,7 +32,7 @@ B2C Mall System — serving C-end consumers with two customer types:
 ### 角色定义
 
 - **零售消费者 (Retail Customer)**：个人用户，标准购物流程（浏览→下单→支付→收货）
-- **批发商 (Wholesaler)**：企业/批量采购客户，享有批发价、阶梯价、询报价等专属服务（需资质审核）
+- **批发商 (Wholesaler)**：企业/批量采购客户，享有批发价、阶梯价、询报价等专属服务（需资质审核），通过自助门户管理采购流程
 - **店铺管理员 (Store Admin)**：管理单店铺的运营人员
 - **平台管理员 (Platform Admin)**：管理整个平台的高级运营人员
 
@@ -140,15 +141,28 @@ B2C Mall System — serving C-end consumers with two customer types:
 
 #### 4.4 表单询价与报价
 
-60. 作为批发商，我希望能提交询价单（选择商品、填写期望数量和备注），以便获取批量采购报价
+60. 作为批发商，我希望能提交询价单（选择商品、填写期望数量和备注、上传附件），以便获取批量采购报价
 61. 作为批发商，我希望询价单支持指定商品范围和期望价格区间，以便精准沟通
 62. 作为店铺管理员，我希望能收到询价通知，以便及时处理客户询价
 63. 作为店铺管理员，我希望能针对询价单提交报价单（含单价、总价、有效期），以便回复客户
 64. 作为店铺管理员，我希望报价单支持自定义条款（付款方式、交货期、运费），以便灵活报价
 65. 作为批发商，我希望能查看历史询价和报价记录，以便对比参考
 66. 作为批发商，我希望能接受报价后直接生成订单，以便快速完成采购
-67. 作为批发商，我希望能对报价进行还价（提交修改意见），以便协商最终价格
+67. 作为批发商，我希望能对报价进行还价（最多3轮协商），以便协商最终价格
 68. 作为店铺管理员，我希望能查看报价的查看状态（已发送、已查看、已接受、已拒绝），以便跟踪商机
+69. 作为批发商，我希望在报价即将过期时收到提醒通知，以便及时处理
+70. 作为店铺管理员，我希望报价单默认7天有效期且可自定义，以便控制报价时效
+
+#### 4.5 批发商自助门户
+
+71. 作为批发商，我希望登录后看到专属的批发商门户首页，以便快速访问我的采购管理功能
+72. 作为批发商，我希望在门户中查看和管理我提交的所有询价单（按状态筛选），以便跟踪询价进度
+73. 作为批发商，我希望在门户中查看收到的所有报价单，以便对比和决策
+74. 作为批发商，我希望在门户中查看批发订单列表和详情，以便管理采购订单
+75. 作为批发商，我希望在门户中查看信用额度使用情况和对公转账记录，以便管理账户资金
+76. 作为批发商，我希望在门户中查看和更新企业资质信息，以便维护认证状态
+77. 作为批发商，我希望在门户中查看完整的历史询报价记录（含协商历史），以便追溯和对比
+78. 作为批发商，我希望门户中显示报价单的有效期倒计时，以便把握决策时间
 
 ---
 
@@ -348,7 +362,11 @@ B2C Mall System — serving C-end consumers with two customer types:
 - 价格表独立于商品表，支持一对多（零售价、多个阶梯价）
 - 订单表通过 `order_type` 区分零售订单和批发订单
 - 用户表通过 `user_type` 区分零售用户和批发商，批发商关联资质信息
-- 询价单和报价单为独立业务实体，报价单可转化为订单
+- 询价单（inquiry_sheet）：独立实体，包含商品明细、数量、期望价格（选填）、备注、附件
+- 报价单（quotation_sheet）：独立实体，包含报价明细、有效期（默认7天）、付款条款、交货期、运费
+- 还价协商（negotiation_history）：嵌套在报价单内，最多3轮，记录每轮发起方、内容、时间
+- 报价单可转订单，转订单后价格锁定，不受后续阶梯价变动影响
+- 批发商门户页面复用前台用户体系，通过 `user_type` = wholesaler 控制可见页面
 
 ### Excel导入导出设计
 
