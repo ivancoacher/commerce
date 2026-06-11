@@ -1,4 +1,11 @@
 {
+  "permissions": {
+    "allow": [
+      "Skill(deep-research)",
+      "Workflow(deep-research)",
+      "WebSearch"
+    ]
+  },
   "hooks": {
     "PostToolUse": [
       {
